@@ -1,41 +1,54 @@
 
-using InternFlow.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
+using InternFlow.Models;
 
 namespace InternFlow.Controllers
 {
     public class HomeController : Controller
     {
+        [HttpGet]
         public IActionResult Index()
         {
-            // Create an object of Intern class
-            Intern intern1 = new Intern(
-                "Snehal More",
-                "snehal@gmail.com",
-                22,
-                "ASP.NET Core"
-            );
-            intern1.InternId = 101;
-            intern1.DurationInMonths = 6;
-            intern1.CollegeName = "ABC College";
-
-            // Invalid values
-            intern1.Age = -5;
-            intern1.DurationInMonths = 15;
-
-            return View();
+            return View(new InternTaskViewModel());
         }
 
-        public IActionResult Privacy()
+        [HttpPost]
+        public IActionResult Index(InternTaskViewModel model)
         {
-            return View();
-        }
+            switch (model.TaskType)
+            {
+                case "Development":
+                    model.TaskResult = new DevelopmentTask(
+                        model.InternName,
+                        model.TaskId,
+                        model.Title,
+                        model.Description,
+                        model.SpecificDetail
+                    );
+                    break;
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+                case "Research":
+                    model.TaskResult = new ResearchTask(
+                        model.InternName,
+                        model.TaskId,
+                        model.Title,
+                        model.Description,
+                        model.SpecificDetail
+                    );
+                    break;
+
+                case "Documentation":
+                    model.TaskResult = new DocumentationTask(
+                        model.InternName,
+                        model.TaskId,
+                        model.Title,
+                        model.Description,
+                        model.SpecificDetail
+                    );
+                    break;
+            }
+
+            return View(model);
         }
     }
 }
