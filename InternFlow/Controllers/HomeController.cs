@@ -11,11 +11,18 @@ namespace InternFlow.Controllers
         {
             // Create an object of Intern class
             Intern intern1 = new Intern(
-                "Priya Sharma",
-                "priya@gmail.com",
-                21,
+                "Snehal More",
+                "snehal@gmail.com",
+                22,
                 "ASP.NET Core"
             );
+            intern1.InternId = 101;
+            intern1.DurationInMonths = 6;
+            intern1.CollegeName = "ABC College";
+
+            // Invalid values
+            intern1.Age = -5;
+            intern1.DurationInMonths = 15;
 
             return View();
         }
