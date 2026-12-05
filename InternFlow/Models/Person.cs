@@ -2,20 +2,30 @@
 {
     public class Person
     {
-        string Name { get; set; }
-        string Email { get; set; }
-        int Age { get; set; }
-        string Address { get; set; }
-        string PhoneNo { get; set; }
-    
-    public void DisplayDetails()
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public int Age { get; set; }
+        public string PhoneNumber { get; set; } = string.Empty;
+        public string Address { get; set; } = string.Empty;
+
+        // Default constructor
+        public Person()
         {
-            Console.WriteLine("Person Details");
-            Console.WriteLine("--------------------");
+        }
+
+        // Parameterized constructor
+        public Person(string name, string email, int age)
+        {
+            Name = name;
+            Email = email;
+            Age = age;
+        }
+        public void DisplayDetails()
+        {
             Console.WriteLine($"Name: {Name}");
             Console.WriteLine($"Email: {Email}");
             Console.WriteLine($"Age: {Age}");
-            Console.WriteLine($"Phone Number: {PhoneNo}");
+            Console.WriteLine($"Phone: {PhoneNumber}");
             Console.WriteLine($"Address: {Address}");
         }
     }

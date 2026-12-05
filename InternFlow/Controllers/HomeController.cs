@@ -1,3 +1,4 @@
+
 using InternFlow.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -8,6 +9,14 @@ namespace InternFlow.Controllers
     {
         public IActionResult Index()
         {
+            // Create an object of Intern class
+            Intern intern1 = new Intern(
+                "Priya Sharma",
+                "priya@gmail.com",
+                21,
+                "ASP.NET Core"
+            );
+
             return View();
         }
 

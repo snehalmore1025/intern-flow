@@ -1,25 +1,39 @@
-﻿namespace InternFlow.Models
+﻿using System;
+
+namespace InternFlow.Models
 {
     public class Intern : Person
     {
         public int InternId { get; set; }
-        public string TechStack { get; set; }
-        public string CollegeName { get; set; }
-        public string Duration { get; set; }
+        public string Technology { get; set; } = string.Empty;
+        public string CollegeName { get; set; } = string.Empty;
         public DateTime JoiningDate { get; set; }
-    }
-    public class InternDetails : Intern
-    {
+        public int DurationInMonths { get; set; }
+
+        // Default constructor
+        public Intern()
+        {
+        }
+
+        // Parameterized constructor
+        public Intern(
+            string name,
+            string email,
+            int age,
+            string technology
+        ) : base(name, email, age)
+        {
+            Technology = technology;
+        }
         public void DisplayInternDetails()
         {
-            Console.WriteLine("Intern Details");
-            Console.WriteLine("--------------------");
+            DisplayDetails();
+
             Console.WriteLine($"Intern ID: {InternId}");
-            Console.WriteLine($"Tech Stack: {TechStack}");
-            Console.WriteLine($"College Name: {CollegeName}");
-            Console.WriteLine($"Duration: {Duration}");
-            Console.WriteLine($"Joining Date: {JoiningDate.ToShortDateString()}");
+            Console.WriteLine($"Technology: {Technology}");
+            Console.WriteLine($"College: {CollegeName}");
+            Console.WriteLine($"Joining Date: {JoiningDate}");
+            Console.WriteLine($"Duration: {DurationInMonths} months");
         }
     }
-
 }
